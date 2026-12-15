@@ -235,6 +235,7 @@ export type Database = {
       site_content: {
         Row: {
           grp: string
+          is_public: boolean
           key: string
           label: string
           sort: number
@@ -245,6 +246,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           grp: string
+          is_public?: boolean
           key: string
           label: string
           sort?: number
@@ -254,6 +256,7 @@ export type Database = {
         }
         Update: {
           grp?: string
+          is_public?: boolean
           key?: string
           label?: string
           sort?: number
