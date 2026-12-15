@@ -57,6 +57,9 @@ function Aufgaben() {
   const team = people.filter((p) => p.roles.includes("member") || p.roles.includes("admin"));
   const nameOf = (id: string | null) => (id ? (people.find((p) => p.user_id === id)?.display_name ?? "Unbekannt") : "Allgemein");
   const personId = wer === "ich" ? access.userId : wer;
+  // Shown explicitly so the filter is labelled before the option list has mounted.
+  const filterLabel =
+    wer === "alle" ? "Alle Aufgaben" : wer === "allgemein" ? "Allgemeine Aufgaben" : wer === "ich" ? "Meine Aufgaben" : nameOf(wer);
   const visible = tasks.filter((t) =>
     wer === "alle" ? true : wer === "allgemein" ? t.assignee_id === null : t.assignee_id === personId,
   );
@@ -66,7 +69,7 @@ function Aufgaben() {
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center">
         <h1 className="text-3xl font-extrabold md:text-4xl">Aufgaben</h1>
         <Select value={wer} onValueChange={(v) => void navigate({ to: ".", search: v === "alle" ? {} : { wer: v } })}>
-          <SelectTrigger className="w-full md:w-56" aria-label="Aufgaben filtern"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-full md:w-56" aria-label="Aufgaben filtern"><SelectValue>{filterLabel}</SelectValue></SelectTrigger>
           <SelectContent>
             <SelectItem value="alle">Alle Aufgaben</SelectItem>
             <SelectItem value="allgemein">Allgemeine Aufgaben</SelectItem>
