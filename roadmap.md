@@ -1,6 +1,6 @@
 # Roadmap
 
-Erledigt: Datenstruktur und Rollen, öffentliche Seiten, Anmeldung + Freischaltung, Mitgliederbereich (Aufgaben, Kalender, Erinnerungen), Künstlerbereich, Verwaltung.
+Erledigt: Datenstruktur und Rollen, öffentliche Seiten inklusive Programm und Rückblick, Anmeldung + Freischaltung, Mitgliederbereich (Aufgaben, Kalender, Erinnerungen), Künstlerbereich, Verwaltung.
 
 Offen:
 - [ ] Erinnerungen per E-Mail verschicken (Wahl je Mitglied wird schon gespeichert) – wartet auf die Absender-Adresse/E-Mail-Einrichtung des Vereins

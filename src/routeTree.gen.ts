@@ -16,6 +16,8 @@ import { Route as EntdeckenRouteImport } from './routes/entdecken'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as MitmachenRouteImport } from './routes/mitmachen'
+import { Route as ProgrammRouteImport } from './routes/programm'
+import { Route as RueckblickRouteImport } from './routes/rueckblick'
 import { Route as TermineRouteImport } from './routes/termine'
 import { Route as AuthenticatedBereichRouteImport } from './routes/_authenticated/bereich'
 import { Route as AuthenticatedKuenstlerbereichRouteImport } from './routes/_authenticated/kuenstlerbereich'
@@ -64,6 +66,16 @@ const KontaktRoute = KontaktRouteImport.update({
 const MitmachenRoute = MitmachenRouteImport.update({
   id: '/mitmachen',
   path: '/mitmachen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgrammRoute = ProgrammRouteImport.update({
+  id: '/programm',
+  path: '/programm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RueckblickRoute = RueckblickRouteImport.update({
+  id: '/rueckblick',
+  path: '/rueckblick',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermineRoute = TermineRouteImport.update({
@@ -158,6 +170,8 @@ export interface FileRoutesByFullPath {
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
   '/mitmachen': typeof MitmachenRoute
+  '/programm': typeof ProgrammRoute
+  '/rueckblick': typeof RueckblickRoute
   '/termine': typeof TermineRoute
   '/bereich': typeof AuthenticatedBereichRoute
   '/kuenstlerbereich': typeof AuthenticatedKuenstlerbereichRoute
@@ -181,6 +195,8 @@ export interface FileRoutesByTo {
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
   '/mitmachen': typeof MitmachenRoute
+  '/programm': typeof ProgrammRoute
+  '/rueckblick': typeof RueckblickRoute
   '/termine': typeof TermineRoute
   '/bereich': typeof AuthenticatedBereichRoute
   '/kuenstlerbereich': typeof AuthenticatedKuenstlerbereichRoute
@@ -206,6 +222,8 @@ export interface FileRoutesById {
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
   '/mitmachen': typeof MitmachenRoute
+  '/programm': typeof ProgrammRoute
+  '/rueckblick': typeof RueckblickRoute
   '/termine': typeof TermineRoute
   '/_authenticated/bereich': typeof AuthenticatedBereichRoute
   '/_authenticated/kuenstlerbereich': typeof AuthenticatedKuenstlerbereichRoute
@@ -231,6 +249,8 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/kontakt'
     | '/mitmachen'
+    | '/programm'
+    | '/rueckblick'
     | '/termine'
     | '/bereich'
     | '/kuenstlerbereich'
@@ -254,6 +274,8 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/kontakt'
     | '/mitmachen'
+    | '/programm'
+    | '/rueckblick'
     | '/termine'
     | '/bereich'
     | '/kuenstlerbereich'
@@ -278,6 +300,8 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/kontakt'
     | '/mitmachen'
+    | '/programm'
+    | '/rueckblick'
     | '/termine'
     | '/_authenticated/bereich'
     | '/_authenticated/kuenstlerbereich'
@@ -303,6 +327,8 @@ export interface RootRouteChildren {
   ImpressumRoute: typeof ImpressumRoute
   KontaktRoute: typeof KontaktRoute
   MitmachenRoute: typeof MitmachenRoute
+  ProgrammRoute: typeof ProgrammRoute
+  RueckblickRoute: typeof RueckblickRoute
   TermineRoute: typeof TermineRoute
   KuenstlerIdRoute: typeof KuenstlerIdRoute
   KuenstlerIndexRoute: typeof KuenstlerIndexRoute
@@ -359,6 +385,20 @@ declare module '@tanstack/react-router' {
       path: '/mitmachen'
       fullPath: '/mitmachen'
       preLoaderRoute: typeof MitmachenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programm': {
+      id: '/programm'
+      path: '/programm'
+      fullPath: '/programm'
+      preLoaderRoute: typeof ProgrammRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rueckblick': {
+      id: '/rueckblick'
+      path: '/rueckblick'
+      fullPath: '/rueckblick'
+      preLoaderRoute: typeof RueckblickRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/termine': {
@@ -507,6 +547,8 @@ const rootRouteChildren: RootRouteChildren = {
   ImpressumRoute: ImpressumRoute,
   KontaktRoute: KontaktRoute,
   MitmachenRoute: MitmachenRoute,
+  ProgrammRoute: ProgrammRoute,
+  RueckblickRoute: RueckblickRoute,
   TermineRoute: TermineRoute,
   KuenstlerIdRoute: KuenstlerIdRoute,
   KuenstlerIndexRoute: KuenstlerIndexRoute,

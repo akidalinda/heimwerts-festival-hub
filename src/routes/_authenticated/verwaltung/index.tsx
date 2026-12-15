@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 
 const groups = [
   { id: "home", label: "Startseite" },
+  { id: "programm", label: "Programm" },
+  { id: "rueckblick", label: "Rückblick" },
   { id: "mitmachen", label: "Mitmachen" },
   { id: "entdecken", label: "Entdecken" },
   { id: "kontakt", label: "Kontakt" },

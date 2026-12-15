@@ -28,6 +28,8 @@ export function SiteFooter() {
         <nav className="flex flex-col gap-2 text-sm" aria-label="Fußzeile">
           <p className="mb-1 font-semibold uppercase tracking-wider text-ink-foreground/50">Verein</p>
           <Link to="/mitmachen" className="hover:text-brand">Mitmachen</Link>
+          <Link to="/programm" className="hover:text-brand">Programm</Link>
+          <Link to="/rueckblick" className="hover:text-brand">Rückblick</Link>
           <Link to="/termine" className="hover:text-brand">Termine</Link>
           <Link to="/kontakt" className="hover:text-brand">Kontakt</Link>
           <Link to="/impressum" className="hover:text-brand">Impressum / Datenschutz</Link>

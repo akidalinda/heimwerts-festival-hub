@@ -8,7 +8,9 @@ import { UserMenu } from "./UserMenu";
 
 const nav = [
   { to: "/", label: "Festival" },
+  { to: "/programm", label: "Programm" },
   { to: "/kuenstler", label: "Künstler" },
+  { to: "/rueckblick", label: "Rückblick" },
   { to: "/termine", label: "Termine" },
   { to: "/mitmachen", label: "Mitmachen" },
   { to: "/entdecken", label: "Entdecken" },
@@ -18,11 +20,11 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 bg-primary text-primary-foreground">
-      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 md:flex md:h-20">
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 lg:flex lg:h-20">
         <Link to="/" className="shrink-0" aria-label="hEimWeRTs – Startseite">
-          <img src={logo.url} alt="hEimWeRTs Kleinkunstfestival Brandenburg" width={277} height={141} className="h-11 w-auto md:h-14" />
+          <img src={logo.url} alt="hEimWeRTs Kleinkunstfestival Brandenburg" width={277} height={141} className="h-11 w-auto lg:h-14" />
         </Link>
-        <nav className="ml-6 hidden flex-1 items-center gap-1 md:flex" aria-label="Hauptnavigation">
+        <nav className="ml-6 hidden flex-1 items-center gap-1 lg:flex" aria-label="Hauptnavigation">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -38,7 +40,7 @@ export function SiteHeader() {
           <UserMenu />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground md:hidden" aria-label="Menü öffnen">
+              <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground lg:hidden" aria-label="Menü öffnen">
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
