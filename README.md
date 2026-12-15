@@ -6,6 +6,8 @@ Diese Anleitung beschreibt, wie die Webseite **unabhängig von Lovable** betrieb
 
 Stand: 15. Dezember 2026
 
+**Zum Abhaken:** Die Aufgabenliste mit Zuständigkeiten und offenen Risiken steht in der [Übergabe-Checkliste](UEBERGABE-CHECKLISTE.md).
+
 ---
 
 ## 1. Kurz erklärt (für Nicht-Techniker)
